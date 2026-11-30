@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dragon Table</title>
+  <!-- ford-5.github.io/join.html and other short paths go to the same page inside Dragon Table -->
+  <script>
+    var path = location.pathname.replace(/^\/+/, "");
+    if (path.indexOf("dragon-table") === 0) path = "";   // a missing Dragon Table page: just go home
+    location.replace("https://ford-5.github.io/dragon-table/" + path + location.search + location.hash);
+  </script>
+  <style>body { background: #2b1d14; color: #f3e6c8; font-family: Georgia, serif; text-align: center; padding: 40px 16px; } a { color: #c9a227; }</style>
+</head>
+<body>
+  <p>🐉 Taking you to <a href="https://ford-5.github.io/dragon-table/">Dragon Table</a>…</p>
+</body>
+</html>
