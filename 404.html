@@ -7,6 +7,12 @@
   <!-- ford-5.github.io/join.html and other short paths go to the same page inside Dragon Table -->
   <script>
     var path = location.pathname.replace(/^\/+/, "");
+    // Print Forge short names, typed with any capitals (Forge, PF, PrintForge...): go to Print Forge instead
+    var lower = path.toLowerCase().replace(/\/+$/, "").replace(/\/index\.html$/, "");
+    if (["forge", "pf", "printforge", "print-forge"].indexOf(lower) >= 0) {
+      location.replace("https://ford-5.github.io/print-forge/" + location.search + location.hash);
+      throw new Error("going to Print Forge");   // stop here (the Dragon Table jump below must not run)
+    }
     if (path.indexOf("dragon-table") === 0) path = "";   // a missing Dragon Table page: just go home
     location.replace("https://ford-5.github.io/dragon-table/" + path + location.search + location.hash);
   </script>
