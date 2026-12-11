@@ -13,6 +13,11 @@
       location.replace("https://ford-5.github.io/print-forge/" + location.search + location.hash);
       throw new Error("going to Print Forge");   // stop here (the Dragon Table jump below must not run)
     }
+    // App Master Apps, typed with any capitals (Apps, APPS, AppMaster...)
+    if (["apps", "appmaster", "app-master-apps", "am"].indexOf(lower) >= 0) {
+      location.replace("https://ford-5.github.io/app-master-apps/" + location.search + location.hash);
+      throw new Error("going to App Master Apps");
+    }
     if (path.indexOf("dragon-table") === 0) path = "";   // a missing Dragon Table page: just go home
     location.replace("https://ford-5.github.io/dragon-table/" + path + location.search + location.hash);
   </script>
